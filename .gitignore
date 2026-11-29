@@ -1,0 +1,5 @@
+.env
+yt-digest
+seen.json
+data/
+*.log
