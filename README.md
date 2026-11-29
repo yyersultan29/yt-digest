@@ -28,6 +28,17 @@ go build -o yt-digest .
 
 ## Расписание (каждый день в 9:00)
 
+Примеры plist лежат в `launchd/`. Установка (подставляет путь к проекту и включает оба агента):
+
+```bash
+for f in launchd/*.plist; do
+  sed "s#/PATH/TO/yt-digest#$PWD#g" "$f" > ~/Library/LaunchAgents/$(basename "$f")
+  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/$(basename "$f")
+done
+```
+
+Папку проекта не кладите в `~/Desktop`/`~/Documents`: macOS не пускает туда launchd.
+
 Запускает launchd: `~/Library/LaunchAgents/local.yt-digest.plist`. Если Mac в 9:00 спал, запуск будет сразу после пробуждения.
 Токены лежат в `.env` (права 600, не коммитить), `run.sh` загружает его и нужный PATH. Лог: `digest.log`.
 
