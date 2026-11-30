@@ -26,7 +26,7 @@ go build -o yt-digest .
 **Chat id:** напишите боту любое сообщение, затем откройте
 `https://api.telegram.org/bot<TOKEN>/getUpdates` — число в `"chat":{"id": ...}`.
 
-## Расписание (каждый день в 9:00)
+## Расписание (каждый день в 16:00)
 
 Примеры plist лежат в `launchd/`. Установка (подставляет путь к проекту и включает оба агента):
 
@@ -39,7 +39,7 @@ done
 
 Папку проекта не кладите в `~/Desktop`/`~/Documents`: macOS не пускает туда launchd.
 
-Запускает launchd: `~/Library/LaunchAgents/local.yt-digest.plist`. Если Mac в 9:00 спал, запуск будет сразу после пробуждения.
+Запускает launchd: `~/Library/LaunchAgents/local.yt-digest.plist`. Если Mac в 16:00 спал, запуск будет сразу после пробуждения.
 Токены лежат в `.env` (права 600, не коммитить), `run.sh` загружает его и нужный PATH. Лог: `digest.log`.
 
 ```bash
@@ -83,7 +83,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.yt-digest-bot.plis
 
 ## Два режима в этом проекте
 
-| | Дайджест (9:00) | Бот с вопросами |
+| | Дайджест (16:00) | Бот с вопросами |
 |---|---|---|
 | Тип | **workflow** (пайплайн с LLM-шагом) | **автономный агент** (agent loop) |
 | Кто решает порядок шагов | код | модель |
@@ -95,7 +95,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.yt-digest-bot.plis
 ## Режим 1: дайджест (workflow)
 
 ```
-launchd 9:00 → run.sh (грузит .env)
+launchd 16:00 → run.sh (грузит .env)
   → yt-dlp: последние видео каждого канала
   → seen.json: уже обработано? пропустить
   → yt-dlp: английские автосубтитры (.vtt)
